@@ -6,11 +6,11 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://https://github.com{login}/argocd-example-apps
+    repoURL: https://github.com/Yugesh2705/argocd-example-apps
     targetRevision: topic-09-scaling
     path: guestbook
   destination:
-    server: https://kubernetes.default.svc
+    server: https://default.svc
     namespace: default
   syncPolicy:
     automated: {}
