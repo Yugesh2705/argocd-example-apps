@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: guestbook
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
@@ -10,7 +12,9 @@ spec:
     targetRevision: topic-09-scaling
     path: guestbook
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: default
   syncPolicy:
     automated: {}
+    syncOptions:
+      - CreateNamespace=true
